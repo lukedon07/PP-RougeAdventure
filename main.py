@@ -7,8 +7,19 @@ def main():
     difficulty = welcome_screen_list[1]
 
     player = initialize_character(player_name,difficulty)
+    print_stats(player)
 
 
+
+
+
+def print_stats(player):
+    print("----------------------------")
+    print("-Player Info and Stats-")
+    print("Name: ",player.name)
+    print("Health Points: ",player.health_points)
+    print("Attack Damage: ",player.attack_damage)
+    print("Damage Negation: ",player.damage_negation)
 
 def initialize_character(player_name,difficulty):
     start_hp = 1
@@ -35,10 +46,10 @@ def welcome_screen():
     print("-Please Enter Your Desired Player Name-")
     player_name = input(": ")
     print("-Please Enter Your Desired Difficulty Level (Easy,Medium,Hard)-")
-    difficulty = input(": ")
-    while difficulty.lower() != "easy" or difficulty.lower() != "medium" or difficulty.lower() != "hard":
+    difficulty = input(":")
+    while (difficulty.lower() != "easy") and (difficulty.lower() != "medium") and (difficulty.lower() != "hard"):
         print("-Enter One Of The Three (Easy,Medium,Hard)-")
-        difficulty = input(": ")
+        difficulty = input(":")
     return [player_name,difficulty]
 
 
